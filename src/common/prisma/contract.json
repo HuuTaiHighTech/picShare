@@ -1,0 +1,903 @@
+{
+  "formatVersion": 1,
+  "targetFamily": "sql",
+  "target": "postgres",
+  "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
+  "roots": {
+    "binh_luan": {
+      "model": "BinhLuan",
+      "namespace": "public"
+    },
+    "hinh_anh": {
+      "model": "HinhAnh",
+      "namespace": "public"
+    },
+    "luu_anh": {
+      "model": "LuuAnh",
+      "namespace": "public"
+    },
+    "nguoi_dung": {
+      "model": "NguoiDung",
+      "namespace": "public"
+    }
+  },
+  "domain": {
+    "namespaces": {
+      "public": {
+        "models": {
+          "BinhLuan": {
+            "fields": {
+              "binhLuanId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "hinhId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "ngayBinhLuan": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "nguoiDungId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "noiDung": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              }
+            },
+            "relations": {
+              "hinh": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "hinhId"
+                  ],
+                  "targetFields": [
+                    "hinhId"
+                  ]
+                },
+                "to": {
+                  "model": "HinhAnh",
+                  "namespace": "public"
+                }
+              },
+              "nguoiDung": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "nguoiDungId"
+                  ],
+                  "targetFields": [
+                    "nguoiDungId"
+                  ]
+                },
+                "to": {
+                  "model": "NguoiDung",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "binhLuanId": {
+                  "column": "binh_luan_id"
+                },
+                "hinhId": {
+                  "column": "hinh_id"
+                },
+                "ngayBinhLuan": {
+                  "column": "ngay_binh_luan"
+                },
+                "nguoiDungId": {
+                  "column": "nguoi_dung_id"
+                },
+                "noiDung": {
+                  "column": "noi_dung"
+                }
+              },
+              "namespaceId": "public",
+              "table": "binh_luan"
+            }
+          },
+          "HinhAnh": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "duongDan": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "hinhId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "isDeleted": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "moTa": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "nguoiDungId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "tenHinh": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              }
+            },
+            "relations": {
+              "binhLuans": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "hinhId"
+                  ],
+                  "targetFields": [
+                    "hinhId"
+                  ]
+                },
+                "to": {
+                  "model": "BinhLuan",
+                  "namespace": "public"
+                }
+              },
+              "luuAnhs": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "hinhId"
+                  ],
+                  "targetFields": [
+                    "hinhId"
+                  ]
+                },
+                "to": {
+                  "model": "LuuAnh",
+                  "namespace": "public"
+                }
+              },
+              "nguoiDung": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "nguoiDungId"
+                  ],
+                  "targetFields": [
+                    "nguoiDungId"
+                  ]
+                },
+                "to": {
+                  "model": "NguoiDung",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "duongDan": {
+                  "column": "duong_dan"
+                },
+                "hinhId": {
+                  "column": "hinh_id"
+                },
+                "isDeleted": {
+                  "column": "is_deleted"
+                },
+                "moTa": {
+                  "column": "mo_ta"
+                },
+                "nguoiDungId": {
+                  "column": "nguoi_dung_id"
+                },
+                "tenHinh": {
+                  "column": "ten_hinh"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "hinh_anh"
+            }
+          },
+          "LuuAnh": {
+            "fields": {
+              "hinhId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "ngayLuu": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "nguoiDungId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "hinh": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "hinhId"
+                  ],
+                  "targetFields": [
+                    "hinhId"
+                  ]
+                },
+                "to": {
+                  "model": "HinhAnh",
+                  "namespace": "public"
+                }
+              },
+              "nguoiDung": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "nguoiDungId"
+                  ],
+                  "targetFields": [
+                    "nguoiDungId"
+                  ]
+                },
+                "to": {
+                  "model": "NguoiDung",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "hinhId": {
+                  "column": "hinh_id"
+                },
+                "ngayLuu": {
+                  "column": "ngay_luu"
+                },
+                "nguoiDungId": {
+                  "column": "nguoi_dung_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "luu_anh"
+            }
+          },
+          "NguoiDung": {
+            "fields": {
+              "anhDaiDien": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "hoTen": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "matKhau": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "nguoiDungId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "tuoi": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              }
+            },
+            "relations": {
+              "binhLuans": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "nguoiDungId"
+                  ],
+                  "targetFields": [
+                    "nguoiDungId"
+                  ]
+                },
+                "to": {
+                  "model": "BinhLuan",
+                  "namespace": "public"
+                }
+              },
+              "hinhAnhs": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "nguoiDungId"
+                  ],
+                  "targetFields": [
+                    "nguoiDungId"
+                  ]
+                },
+                "to": {
+                  "model": "HinhAnh",
+                  "namespace": "public"
+                }
+              },
+              "luuAnhs": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "nguoiDungId"
+                  ],
+                  "targetFields": [
+                    "nguoiDungId"
+                  ]
+                },
+                "to": {
+                  "model": "LuuAnh",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "anhDaiDien": {
+                  "column": "anh_dai_dien"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "email": {
+                  "column": "email"
+                },
+                "hoTen": {
+                  "column": "ho_ten"
+                },
+                "matKhau": {
+                  "column": "mat_khau"
+                },
+                "nguoiDungId": {
+                  "column": "nguoi_dung_id"
+                },
+                "tuoi": {
+                  "column": "tuoi"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "nguoi_dung"
+            }
+          }
+        }
+      }
+    }
+  },
+  "storage": {
+    "namespaces": {
+      "public": {
+        "entries": {
+          "table": {
+            "binh_luan": {
+              "columns": {
+                "binh_luan_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "hinh_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "ngay_binh_luan": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "default": {
+                    "expression": "CURRENT_DATE",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "nguoi_dung_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "noi_dung": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "fk_binh_luan_nguoi_dung",
+                  "source": {
+                    "columns": [
+                      "nguoi_dung_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "binh_luan"
+                  },
+                  "target": {
+                    "columns": [
+                      "nguoi_dung_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "nguoi_dung"
+                  }
+                },
+                {
+                  "name": "fk_hinh_anh_binh_luan",
+                  "source": {
+                    "columns": [
+                      "hinh_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "binh_luan"
+                  },
+                  "target": {
+                    "columns": [
+                      "hinh_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "hinh_anh"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "binh_luan_id"
+                ],
+                "name": "binh_luan_pkey"
+              },
+              "uniques": []
+            },
+            "hinh_anh": {
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                },
+                "duong_dan": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "hinh_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "is_deleted": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "mo_ta": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "nguoi_dung_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "ten_hinh": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "fk_hinh_anh_nguoi_dung",
+                  "source": {
+                    "columns": [
+                      "nguoi_dung_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "hinh_anh"
+                  },
+                  "target": {
+                    "columns": [
+                      "nguoi_dung_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "nguoi_dung"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "hinh_id"
+                ],
+                "name": "hinh_anh_pkey"
+              },
+              "uniques": []
+            },
+            "luu_anh": {
+              "columns": {
+                "hinh_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "ngay_luu": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "default": {
+                    "expression": "CURRENT_DATE",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "nguoi_dung_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "name": "fk_anh_nguoi_dung",
+                  "source": {
+                    "columns": [
+                      "nguoi_dung_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "luu_anh"
+                  },
+                  "target": {
+                    "columns": [
+                      "nguoi_dung_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "nguoi_dung"
+                  }
+                },
+                {
+                  "name": "fk_hinh_id",
+                  "source": {
+                    "columns": [
+                      "hinh_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "luu_anh"
+                  },
+                  "target": {
+                    "columns": [
+                      "hinh_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "hinh_anh"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "nguoi_dung_id",
+                  "hinh_id"
+                ],
+                "name": "luu_anh_pkey"
+              },
+              "uniques": []
+            },
+            "nguoi_dung": {
+              "columns": {
+                "anh_dai_dien": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                },
+                "email": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "ho_ten": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "mat_khau": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "nguoi_dung_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "tuoi": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "nguoi_dung_id"
+                ],
+                "name": "nguoi_dung_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "email"
+                  ],
+                  "name": "user_email_unique"
+                }
+              ]
+            }
+          }
+        },
+        "id": "public",
+        "kind": "postgres-schema"
+      }
+    },
+    "storageHash": "2bc44dbae28c63badddd5ee1bc1c7729b11451b0e95ee062086ba385777dc0d2"
+  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.fullJoin",
+    "db.indexNullsOrder",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.rightJoin",
+    "db.scalarList"
+  ],
+  "extensions": {},
+  "meta": {},
+  "_generated": {
+    "warning": "⚠️  GENERATED FILE - DO NOT EDIT",
+    "message": "This file is automatically generated by \"prisma contract emit\".",
+    "regenerate": "To regenerate, run: prisma contract emit"
+  }
+}

@@ -1,0 +1,62 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model NguoiDung {
+  nguoiDungId Int                                        @id(map: "nguoi_dung_pkey") @default(autoincrement()) @map("nguoi_dung_id")
+  email       String(storage: varchar, length: 255)      @unique(map: "user_email_unique")
+  matKhau     String(storage: varchar, length: 255)?     @map("mat_khau")
+  hoTen       String(storage: varchar, length: 255)?     @map("ho_ten")
+  tuoi        Int?
+  anhDaiDien  String(storage: varchar, length: 255)?     @map("anh_dai_dien")
+  createdAt   DateTime(storage: timestamp, precision: 6) @default(now())
+  updatedAt   DateTime(storage: timestamp, precision: 6) @default(now())
+  binhLuans   BinhLuan[]
+  hinhAnhs    HinhAnh[]
+  luuAnhs     LuuAnh[]
+
+  @@map("nguoi_dung")
+}
+
+model HinhAnh {
+  hinhId      Int                                        @id(map: "hinh_anh_pkey") @default(autoincrement()) @map("hinh_id")
+  tenHinh     String(storage: varchar, length: 255)?     @map("ten_hinh")
+  duongDan    String(storage: varchar, length: 255)?     @map("duong_dan")
+  moTa        String(storage: varchar, length: 255)?     @map("mo_ta")
+  createdAt   DateTime(storage: timestamp, precision: 6) @default(now())
+  updatedAt   DateTime(storage: timestamp, precision: 6) @default(now())
+  isDeleted   Boolean                                    @default(false) @map("is_deleted")
+  nguoiDungId Int                                        @map("nguoi_dung_id")
+  binhLuans   BinhLuan[]
+  luuAnhs     LuuAnh[]
+  nguoiDung   NguoiDung                                  @relation(fields: [nguoiDungId], references: [nguoiDungId], map: "fk_hinh_anh_nguoi_dung", index: false)
+
+  @@map("hinh_anh")
+}
+
+model BinhLuan {
+  binhLuanId   Int                                    @id(map: "binh_luan_pkey") @default(autoincrement()) @map("binh_luan_id")
+  nguoiDungId  Int                                    @map("nguoi_dung_id")
+  hinhId       Int                                    @map("hinh_id")
+  ngayBinhLuan Date                                   @default(sql`CURRENT_DATE`) @map("ngay_binh_luan")
+  noiDung      String(storage: varchar, length: 255)? @map("noi_dung")
+  nguoiDung    NguoiDung                              @relation(fields: [nguoiDungId], references: [nguoiDungId], map: "fk_binh_luan_nguoi_dung", index: false)
+  hinh         HinhAnh                                @relation(fields: [hinhId], references: [hinhId], map: "fk_hinh_anh_binh_luan", index: false)
+
+  @@map("binh_luan")
+}
+
+model LuuAnh {
+  nguoiDungId Int       @map("nguoi_dung_id")
+  hinhId      Int       @map("hinh_id")
+  ngayLuu     Date      @default(sql`CURRENT_DATE`) @map("ngay_luu")
+  nguoiDung   NguoiDung @relation(fields: [nguoiDungId], references: [nguoiDungId], map: "fk_anh_nguoi_dung", index: "luu_anh_pkey")
+  hinh        HinhAnh   @relation(fields: [hinhId], references: [hinhId], map: "fk_hinh_id", index: false)
+
+  @@id([nguoiDungId, hinhId], map: "luu_anh_pkey")
+  @@map("luu_anh")
+}
